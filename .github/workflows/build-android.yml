@@ -124,7 +124,9 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" | tee -a build-logs/android-environment.log
           java -version 2>&1 | tee -a build-logs/android-environment.log
           "$ANDROID_HOME/build-tools/35.0.0/aapt" version | tee -a build-logs/android-environment.log
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --list_installed | tee build-logs/android-sdk-packages.log
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | tee build-logs/android-sdk-packages.log
 
       - name: Export signed ARM64 APK
         shell: bash
