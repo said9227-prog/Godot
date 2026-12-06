@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m02_village_road"
+order = 2
+title_ar = "طريق القرية"
+title_en = "Village Road"
+brief_ar = "قافلة معادية تستخدم الطريق الترابي في القرية لنقل الإمدادات. انتظر حتى تدخل الأهداف نطاق القنص ثم ابدأ التطهير من الحقول المحيطة."
+brief_en = "A hostile convoy uses the village dirt road to move supplies. Wait until the targets enter sniper range, then clear them from the surrounding fields."
+environment_id = "village"
+difficulty = 1
+night = false
+time_of_day = 0.3
+weather = "clear"
+time_limit = 0
+enemy_count = 7
+elite_chance = 0.08
+world_seed = 1202
+objective_type = 0
+objective_target = 7
+objective_text_ar = "القضاء على 7 أعداء"
+objective_text_en = "Eliminate 7 hostiles"
+protect_health = 100.0
+reward_xp = 300
+reward_credits = 210
+star_score = PackedInt32Array(550, 950, 1500)

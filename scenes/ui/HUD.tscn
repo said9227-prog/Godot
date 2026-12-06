@@ -1,0 +1,529 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="Shader" path="res://shaders/scope_overlay.gdshader" id="2_x"]
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="3_x"]
+[ext_resource type="Script" path="res://scripts/ui/Minimap.gd" id="4_x"]
+[ext_resource type="Script" path="res://scripts/ui/ScopeOverlay.gd" id="5_x"]
+[ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="6_x"]
+[ext_resource type="Script" path="res://scripts/ui/TouchButton.gd" id="7_x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("2_x")
+shader_parameter/lens_radius = 0.30
+shader_parameter/softness = 0.012
+shader_parameter/rim_color = Color(0.55, 1, 0.78, 1)
+shader_parameter/rim_strength = 0.85
+shader_parameter/vignette = 0.85
+shader_parameter/aberration = 0.004
+shader_parameter/aspect = 1.777
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("3_x")
+layer = 10
+
+[node name="Root" type="Control" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme = ExtResource("1_x")
+
+[node name="TopLeft" type="VBoxContainer" parent="Root"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 24
+offset_top = 16
+offset_right = 470
+offset_bottom = 190
+theme_override_constants/separation = 6
+mouse_filter = 2
+
+[node name="MissionTitle" type="Label" parent="Root/TopLeft"]
+text = "QANAS PRO"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="Root/TopLeft"]
+text = ""
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ObjectiveBar" type="ProgressBar" parent="Root/TopLeft"]
+custom_minimum_size = Vector2(0, 12)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="TopRight" type="VBoxContainer" parent="Root"]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -300
+offset_top = 104
+offset_right = -24
+offset_bottom = 210
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="Root/TopRight"]
+text = "--:--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="Root/TopRight"]
+text = "0"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FpsLabel" type="Label" parent="Root/TopRight"]
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MinimapFrame" type="PanelContainer" parent="Root"]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -254
+offset_top = 214
+offset_right = -24
+offset_bottom = 444
+mouse_filter = 2
+
+[node name="Minimap" type="Control" parent="Root/MinimapFrame"]
+script = ExtResource("4_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Crosshair" type="Control" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32
+offset_top = -32
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="L" type="ColorRect" parent="Root/Crosshair"]
+offset_left = 0
+offset_top = 0
+offset_right = 14
+offset_bottom = 2
+color = Color(0.85, 1, 0.9, 0.85)
+
+[node name="R" type="ColorRect" parent="Root/Crosshair"]
+offset_left = 18
+offset_top = 0
+offset_right = 32
+offset_bottom = 2
+color = Color(0.85, 1, 0.9, 0.85)
+
+[node name="T" type="ColorRect" parent="Root/Crosshair"]
+offset_left = 0
+offset_top = 0
+offset_right = 2
+offset_bottom = 14
+color = Color(0.85, 1, 0.9, 0.85)
+
+[node name="B" type="ColorRect" parent="Root/Crosshair"]
+offset_left = 0
+offset_top = 18
+offset_right = 2
+offset_bottom = 32
+color = Color(0.85, 1, 0.9, 0.85)
+
+[node name="Dot" type="ColorRect" parent="Root/Crosshair"]
+offset_left = 15
+offset_top = 15
+offset_right = 17
+offset_bottom = 17
+color = Color(1, 0.55, 0.25, 0.95)
+
+[node name="CenterInfo" type="VBoxContainer" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140
+offset_top = 56
+offset_right = 140
+offset_bottom = 118
+mouse_filter = 2
+
+[node name="DistanceLabel" type="Label" parent="Root/CenterInfo"]
+text = ""
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ZoomLabel" type="Label" parent="Root/CenterInfo"]
+text = ""
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomLeft" type="VBoxContainer" parent="Root"]
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 28
+offset_top = -132
+offset_right = 430
+offset_bottom = -28
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Root/BottomLeft"]
+custom_minimum_size = Vector2(0, 18)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Root/BottomLeft"]
+text = "100"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="StanceLabel" type="Label" parent="Root/BottomLeft"]
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="BottomRight" type="VBoxContainer" parent="Root"]
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -340
+offset_top = -156
+offset_right = -40
+offset_bottom = -96
+theme_override_constants/separation = 0
+mouse_filter = 2
+
+[node name="WeaponLabel" type="Label" parent="Root/BottomRight"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="Root/BottomRight"]
+text = ""
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ReloadBar" type="ProgressBar" parent="Root"]
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -160
+offset_top = -96
+offset_right = 160
+offset_bottom = -84
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="MessageLabel" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -330
+offset_top = 96
+offset_right = 330
+offset_bottom = 140
+text = ""
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitMarker" type="Control" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30
+offset_top = -30
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="DamageFlash" type="ColorRect" parent="Root"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.65, 0.05, 0.05, 0)
+mouse_filter = 2
+
+[node name="ScopeOverlay" type="Control" parent="Root"]
+script = ExtResource("5_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+mouse_filter = 2
+
+[node name="Lens" type="ColorRect" parent="Root/ScopeOverlay"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(1, 1, 1, 1)
+mouse_filter = 2
+material = SubResource("ShaderMaterial_1")
+
+[node name="Readout" type="Control" parent="Root/ScopeOverlay"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="RangeLabel" type="Label" parent="Root/ScopeOverlay/Readout"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100
+offset_top = -196
+offset_right = 100
+offset_bottom = -156
+text = "---"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ZoomLabel" type="Label" parent="Root/ScopeOverlay/Readout"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 150
+offset_top = 120
+offset_right = 268
+offset_bottom = 152
+text = "x1.0"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="Root/ScopeOverlay/Readout"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268
+offset_top = 120
+offset_right = -150
+offset_bottom = 152
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Joystick" type="Control" parent="Root"]
+script = ExtResource("6_x")
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 24
+offset_top = -364
+offset_right = 364
+offset_bottom = -24
+mouse_filter = 2
+
+[node name="Buttons" type="Control" parent="Root"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="FireButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -200
+offset_top = -210
+offset_right = -30
+offset_bottom = -40
+glyph = "FIRE"
+glyph_size = 20
+accent = Color(0.85, 0.28, 0.20, 1)
+mouse_filter = 2
+
+[node name="JumpButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -120
+offset_top = -398
+offset_right = -30
+offset_bottom = -308
+glyph = "JUMP"
+glyph_size = 15
+accent = Color(0.16, 0.78, 0.52, 1)
+mouse_filter = 2
+
+[node name="ScopeButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -368
+offset_top = -196
+offset_right = -224
+offset_bottom = -52
+glyph = "SCOPE"
+glyph_size = 17
+accent = Color(0.85, 0.71, 0.32, 1)
+mouse_filter = 2
+
+[node name="ReloadButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -368
+offset_top = -322
+offset_right = -256
+offset_bottom = -210
+glyph = "RELOAD"
+glyph_size = 14
+accent = Color(0.16, 0.78, 0.52, 1)
+mouse_filter = 2
+
+[node name="SwitchButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -500
+offset_top = -322
+offset_right = -388
+offset_bottom = -210
+glyph = "SWAP"
+glyph_size = 14
+accent = Color(0.16, 0.78, 0.52, 1)
+mouse_filter = 2
+
+[node name="CrouchButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 392
+offset_top = -330
+offset_right = 476
+offset_bottom = -246
+glyph = "CROUCH"
+glyph_size = 13
+accent = Color(0.16, 0.78, 0.52, 1)
+mouse_filter = 2
+
+[node name="ProneButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 392
+offset_top = -238
+offset_right = 476
+offset_bottom = -154
+glyph = "PRONE"
+glyph_size = 13
+accent = Color(0.16, 0.78, 0.52, 1)
+mouse_filter = 2
+
+[node name="PauseButton" type="Control" parent="Root/Buttons"]
+script = ExtResource("7_x")
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -96
+offset_top = 18
+offset_right = -20
+offset_bottom = 94
+glyph = "II"
+glyph_size = 20
+accent = Color(0.85, 0.71, 0.32, 1)
+mouse_filter = 2

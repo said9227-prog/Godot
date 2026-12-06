@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m09_night_city"
+order = 9
+title_ar = "مدينة تحت الظلام"
+title_en = "City After Dark"
+brief_ar = "شوارع المدينة فارغة إلا من المسلحين. الرؤية الليلية محدودة والمسافات تُقاس بالأضواء البعيدة."
+brief_en = "The city streets are empty except for gunmen. Night vision is limited and ranges must be judged by distant lights."
+environment_id = "city"
+difficulty = 4
+night = true
+time_of_day = 0.88
+weather = "clear"
+time_limit = 0
+enemy_count = 12
+elite_chance = 0.25
+world_seed = 1909
+objective_type = 0
+objective_target = 12
+objective_text_ar = "القضاء على 12 عدوًا"
+objective_text_en = "Eliminate 12 hostiles"
+protect_health = 100.0
+reward_xp = 700
+reward_credits = 470
+star_score = PackedInt32Array(1000, 1500, 2300)

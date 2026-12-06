@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "rifle_ak"
+name_ar = "إيه كيه — بندقية هجومية"
+name_en = "AK Assault Rifle"
+category = 2
+damage = 34
+headshot_multiplier = 2
+penetration = 0.8
+max_range = 400
+bullet_speed = 720
+fire_rate = 8
+automatic = true
+magazine_size = 30
+reserve_ammo = 150
+reload_time = 2.2
+bolt_action = false
+hip_spread = 2.6
+aim_spread = 0.9
+recoil_vertical = 1.1
+recoil_horizontal = 0.7
+sway = 1.2
+scoped = false
+zoom_fov = 52
+zoom_levels = PackedFloat32Array(52)
+scope_time = 0.14
+model_path = "res://assets/models/weapons/rifle_assault_ak.glb"
+fire_sound = "assault_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 0.9
+price = 0
+unlock_level = 1

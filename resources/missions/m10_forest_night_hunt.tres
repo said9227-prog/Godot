@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m10_forest_night_hunt"
+order = 10
+title_ar = "مطاردة ليلية"
+title_en = "Night Hunt"
+brief_ar = "دورية ليلية تتعقب أثرك بين الأشجار. تحرك بصمت، واستغل ضوء القمر لتحديد الأهداف قبل أن تحاصرك."
+brief_en = "A night patrol is tracking your trail through the trees. Move quietly and use the moonlight to identify targets before they surround you."
+environment_id = "forest"
+difficulty = 4
+night = true
+time_of_day = 0.9
+weather = "fog"
+time_limit = 0
+enemy_count = 13
+elite_chance = 0.28
+world_seed = 2010
+objective_type = 0
+objective_target = 13
+objective_text_ar = "القضاء على 13 عدوًا"
+objective_text_en = "Eliminate 13 hostiles"
+protect_health = 100.0
+reward_xp = 750
+reward_credits = 500
+star_score = PackedInt32Array(1050, 1550, 2400)

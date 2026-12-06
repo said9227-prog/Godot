@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m06_base_infiltration"
+order = 6
+title_ar = "تسلل إلى القاعدة"
+title_en = "Base Infiltration"
+brief_ar = "الليل يغطي القاعدة العسكرية. استخدم أبراج المراقبة كعلامات لتحديد المسافة وطهّر الممرات دون أن يصل صوت الإنذار إلى الثكنات."
+brief_en = "Night covers the military base. Use the watchtowers as range markers and clear the corridors before the alarm reaches the barracks."
+environment_id = "military"
+difficulty = 3
+night = true
+time_of_day = 0.85
+weather = "clear"
+time_limit = 0
+enemy_count = 11
+elite_chance = 0.22
+world_seed = 1606
+objective_type = 0
+objective_target = 11
+objective_text_ar = "القضاء على 11 عدوًا"
+objective_text_en = "Eliminate 11 hostiles"
+protect_health = 100.0
+reward_xp = 560
+reward_credits = 380
+star_score = PackedInt32Array(850, 1300, 2000)

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m13_base_extraction"
+order = 13
+title_ar = "الخروج من القاعدة"
+title_en = "Base Extraction"
+brief_ar = "غُطيت مهمتك وانكشف موقعك. طهّر الطريق إلى نقطة الاستخلاص جنوب القاعدة ثم تحرك نحوها قبل إغلاق المحيط."
+brief_en = "Your cover is blown and your position is exposed. Clear the route to the southern extraction point, then move to it before the perimeter closes."
+environment_id = "military"
+difficulty = 5
+night = true
+time_of_day = 0.92
+weather = "clear"
+time_limit = 0
+enemy_count = 12
+elite_chance = 0.32
+world_seed = 2313
+objective_type = 5
+objective_target = 12
+objective_text_ar = "تطهير 12 عدوًا ثم الوصول للاستخلاص"
+objective_text_en = "Clear 12 hostiles then reach extraction"
+protect_health = 100.0
+reward_xp = 900
+reward_credits = 620
+star_score = PackedInt32Array(1200, 1750, 2700)

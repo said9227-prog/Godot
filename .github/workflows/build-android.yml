@@ -1,0 +1,104 @@
+name: Build Android APK (Godot project root)
+
+# Same pipeline as the root workflow, but written for a repository whose root IS
+# the Godot project (i.e. when you upload the contents of assets/Godot directly).
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.5.1"
+  GODOT_NAME: "Godot_v4.5.1-stable_linux.x86_64"
+
+jobs:
+  build-apk:
+    name: Godot → APK
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platform-tools" "build-tools;34.0.0" "platforms;android-34" | tail -5
+
+      - name: Download Godot engine and export templates
+        run: |
+          set -e
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/${GODOT_NAME}.zip"
+          unzip -q "${GODOT_NAME}.zip"
+          chmod +x "${GODOT_NAME}"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -d /tmp/godot_templates
+          mv /tmp/godot_templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          ./${GODOT_NAME} --headless --version
+
+      - name: Import project (headless)
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          ./${GODOT_NAME} --headless --path . --import 2>&1 | tee build-logs/import.log | tail -20
+
+      - name: Validate project
+        run: |
+          set -o pipefail
+          ./${GODOT_NAME} --headless --path . res://tests/TestRunner.tscn --quit-after 900 2>&1 | tee build-logs/ci-tests.log
+          grep -q "ALL TESTS PASSED" build-logs/ci-tests.log
+
+      - name: Create debug keystore
+        run: |
+          keytool -keyalg RSA -genkeypair -v \
+            -keystore "$GITHUB_WORKSPACE/debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" -validity 10000 2>&1 | tail -3
+
+      - name: Configure Android export settings
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          JAVA_PATH="$(dirname "$(dirname "$(readlink -f "$(which java)")")")"
+          cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_PATH}"
+          export/android/debug_keystore = "${GITHUB_WORKSPACE}/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          export/android/force_system_user = false
+          EOF
+
+      - name: Export APK
+        run: |
+          set -o pipefail
+          mkdir -p build
+          ./${GODOT_NAME} --headless --path . --export-release "Android" build/QANAS-PRO.apk 2>&1 | tee build-logs/export.log
+          ls -la build/
+
+      - name: Verify APK
+        run: |
+          set -e
+          test -f build/QANAS-PRO.apk
+          unzip -l build/QANAS-PRO.apk | grep -q "lib/arm64-v8a/libgodot_android.so"
+          unzip -l build/QANAS-PRO.apk | grep -q "AndroidManifest.xml"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: QANAS-PRO-APK
+          path: build/QANAS-PRO.apk
+          if-no-files-found: error

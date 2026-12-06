@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m14_industrial_ghost"
+order = 14
+title_ar = "الشبح الصناعي"
+title_en = "Industrial Ghost"
+brief_ar = "مهمة بلا دعم ولا إنذار مسموح. خمسة عشر مسلحًا في منطقة صناعية مظلمة، وأي خطأ يعني فشل المهمة."
+brief_en = "No support and no alarm allowed. Fifteen gunmen in a dark industrial zone; any mistake means mission failure."
+environment_id = "industrial"
+difficulty = 5
+night = true
+time_of_day = 0.86
+weather = "fog"
+time_limit = 0
+enemy_count = 15
+elite_chance = 0.35
+world_seed = 2414
+objective_type = 0
+objective_target = 15
+objective_text_ar = "القضاء على 15 عدوًا دون إنذار"
+objective_text_en = "Eliminate 15 hostiles without raising the alarm"
+protect_health = 100.0
+reward_xp = 1000
+reward_credits = 700
+star_score = PackedInt32Array(1300, 1850, 2800)

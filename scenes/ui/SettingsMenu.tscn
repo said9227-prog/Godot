@@ -1,0 +1,181 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="2_x"]
+
+[node name="SettingsMenu" type="Control"]
+script = ExtResource("2_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_x")
+
+[node name="BG" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.035, 0.055, 0.045, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480
+offset_top = -290
+offset_right = 480
+offset_bottom = 290
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Panel/VBox"]
+columns = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 8
+
+[node name="QualityLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="QualityButton" type="Button" parent="Panel/VBox/Grid"]
+text = "LOW"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(240, 48)
+focus_mode = 0
+
+[node name="LanguageLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="LanguageButton" type="Button" parent="Panel/VBox/Grid"]
+text = "العربية"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(240, 48)
+focus_mode = 0
+
+[node name="MasterLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Panel/VBox/Grid"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 90.0
+custom_minimum_size = Vector2(240, 32)
+
+[node name="MusicLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBox/Grid"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 55.0
+custom_minimum_size = Vector2(240, 32)
+
+[node name="SfxLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="Panel/VBox/Grid"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+custom_minimum_size = Vector2(240, 32)
+
+[node name="LookLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="LookSlider" type="HSlider" parent="Panel/VBox/Grid"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+custom_minimum_size = Vector2(240, 32)
+
+[node name="ScopeLabel" type="Label" parent="Panel/VBox/Grid"]
+text = ""
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ScopeSlider" type="HSlider" parent="Panel/VBox/Grid"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 35.0
+custom_minimum_size = Vector2(240, 32)
+
+[node name="AdaptiveToggle" type="CheckButton" parent="Panel/VBox"]
+text = "Adaptive resolution"
+button_pressed = true
+
+[node name="FpsToggle" type="CheckButton" parent="Panel/VBox"]
+text = "Show FPS"
+
+[node name="InvertToggle" type="CheckButton" parent="Panel/VBox"]
+text = "Invert Y"
+
+[node name="FpsInfo" type="Label" parent="Panel/VBox"]
+text = ""
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ResetButton" type="Button" parent="Panel/VBox/Buttons"]
+text = "RESET"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(200, 54)
+focus_mode = 0
+
+[node name="BackButton" type="Button" parent="Panel/VBox/Buttons"]
+text = "BACK"
+theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(200, 54)
+focus_mode = 0

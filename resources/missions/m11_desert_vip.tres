@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m11_desert_vip"
+order = 11
+title_ar = "حماية المبعوث"
+title_en = "Protect the Envoy"
+brief_ar = "مبعوث حليف يعبر الصحراء مع حرس قليل. ابقِ على مسافة آمنة وغطِّ المنطقة لضمان وصوله سالماً خلال أربع دقائق."
+brief_en = "An allied envoy crosses the desert with a small escort. Keep your distance and overwatch the area to ensure he arrives safely within four minutes."
+environment_id = "desert"
+difficulty = 4
+night = false
+time_of_day = 0.68
+weather = "dust"
+time_limit = 240
+enemy_count = 10
+elite_chance = 0.22
+world_seed = 2111
+objective_type = 2
+objective_target = 0
+objective_text_ar = "حماية المبعوث لمدة 4 دقائق"
+objective_text_en = "Protect the envoy for 4 minutes"
+protect_health = 100.0
+reward_xp = 800
+reward_credits = 540
+star_score = PackedInt32Array(1100, 1600, 2500)

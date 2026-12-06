@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m01_harbor_watch"
+order = 1
+title_ar = "حراسة الميناء"
+title_en = "Harbour Watch"
+brief_ar = "تم رصد مجموعة مسلحة تتحرك بين مستودعات المدينة. اصعد إلى نقطة مراقبة مرتفعة وطهّر المنطقة من الأهداف المعادية قبل أن تختفي بين الأزقة."
+brief_en = "An armed group is moving between the city warehouses. Take a high observation point and clear the hostile presence before they vanish into the alleys."
+environment_id = "city"
+difficulty = 1
+night = false
+time_of_day = 0.35
+weather = "clear"
+time_limit = 0
+enemy_count = 6
+elite_chance = 0.05
+world_seed = 1101
+objective_type = 0
+objective_target = 6
+objective_text_ar = "القضاء على 6 أعداء"
+objective_text_en = "Eliminate 6 hostiles"
+protect_health = 100.0
+reward_xp = 250
+reward_credits = 180
+star_score = PackedInt32Array(500, 900, 1400)

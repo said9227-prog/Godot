@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m05_mountain_nest"
+order = 5
+title_ar = "عش الجبل"
+title_en = "Mountain Nest"
+brief_ar = "قائد ميداني معادي يختبئ بين الصخور على قمة مرتفعة. اقضِ على الضباط المحيطين به للوصول إلى زاوية نظيفة ثم أنهِ المهمة برصاصة واحدة."
+brief_en = "A hostile field commander hides among the rocks on a ridge. Clear the officers around him to open a clean angle, then finish the job with one shot."
+environment_id = "mountain"
+difficulty = 3
+night = false
+time_of_day = 0.55
+weather = "clear"
+time_limit = 0
+enemy_count = 8
+elite_chance = 0.2
+world_seed = 1505
+objective_type = 1
+objective_target = 1
+objective_text_ar = "تصفية القائد المعادي"
+objective_text_en = "Neutralise the HVT"
+protect_health = 100.0
+reward_xp = 500
+reward_credits = 340
+star_score = PackedInt32Array(800, 1250, 1900)

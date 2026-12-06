@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnvironmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnvironmentData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "forest"
+name_ar = "الغابة"
+name_en = "Forest"
+biome = 2
+sky_top = Color(0.26, 0.42, 0.56, 1)
+sky_horizon = Color(0.62, 0.70, 0.68, 1)
+sun_color = Color(0.95, 1.0, 0.88, 1)
+sun_energy = 0.9
+ambient_energy = 0.45
+fog_color = Color(0.58, 0.68, 0.62, 1)
+fog_density = 0.016
+dust_amount = 0
+ground_texture = "res://assets/textures/tex_forest_floor.png"
+ground_tint = Color(1, 1, 1, 1)
+accent_color = Color(0.30, 0.80, 0.45, 1)
+area_size = 260
+building_count = 6
+tree_count = 110
+rock_count = 12
+prop_density = 1.1
+cover_rings = 3
+has_water = false
+mesa_count = 0
+ambience_sound = "amb_forest"
+music = "music_combat"

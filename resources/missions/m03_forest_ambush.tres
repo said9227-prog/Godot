@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m03_forest_ambush"
+order = 3
+title_ar = "كمين الغابة"
+title_en = "Forest Ambush"
+brief_ar = "دورية معادية تتقدم عبر الأشجار الكثيفة والضباب يقلل مدى الرؤية. اختر مخبأً بعيدًا عن مسار الدورية وضرب الأهداف واحدًا تلو الآخر."
+brief_en = "A hostile patrol advances through dense trees with fog cutting visibility. Pick a hide away from the patrol route and take the targets down one by one."
+environment_id = "forest"
+difficulty = 2
+night = false
+time_of_day = 0.45
+weather = "fog"
+time_limit = 0
+enemy_count = 9
+elite_chance = 0.12
+world_seed = 1303
+objective_type = 0
+objective_target = 9
+objective_text_ar = "القضاء على 9 أعداء"
+objective_text_en = "Eliminate 9 hostiles"
+protect_health = 100.0
+reward_xp = 360
+reward_credits = 250
+star_score = PackedInt32Array(600, 1000, 1600)

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "rifle_m4"
+name_ar = "إم 4 — بندقية هجومية"
+name_en = "M4 Assault Rifle"
+category = 2
+damage = 30
+headshot_multiplier = 2
+penetration = 0.7
+max_range = 420
+bullet_speed = 760
+fire_rate = 10
+automatic = true
+magazine_size = 30
+reserve_ammo = 180
+reload_time = 2
+bolt_action = false
+hip_spread = 2.1
+aim_spread = 0.7
+recoil_vertical = 0.85
+recoil_horizontal = 0.5
+sway = 1
+scoped = false
+zoom_fov = 54
+zoom_levels = PackedFloat32Array(54)
+scope_time = 0.12
+model_path = "res://assets/models/weapons/rifle_assault_m4.glb"
+fire_sound = "assault_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 0.75
+price = 950
+unlock_level = 3

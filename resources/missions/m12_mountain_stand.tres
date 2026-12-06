@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m12_mountain_stand"
+order = 12
+title_ar = "صمود الجبل"
+title_en = "Mountain Stand"
+brief_ar = "موقعك مكشوف وتواصل معادٍ يتدفق من الممرات الجبلية. اصمد ثلاث دقائق كاملة حتى وصول طائرة الإخلاء."
+brief_en = "Your position is exposed and enemy reinforcements pour through the mountain passes. Hold for three full minutes until extraction arrives."
+environment_id = "mountain"
+difficulty = 4
+night = false
+time_of_day = 0.4
+weather = "clear"
+time_limit = 200
+enemy_count = 14
+elite_chance = 0.3
+world_seed = 2212
+objective_type = 4
+objective_target = 0
+objective_text_ar = "الصمود لمدة 3:20 دقيقة"
+objective_text_en = "Survive for 3:20"
+protect_health = 100.0
+reward_xp = 850
+reward_credits = 580
+star_score = PackedInt32Array(1150, 1650, 2600)

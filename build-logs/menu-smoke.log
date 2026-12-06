@@ -1,0 +1,8 @@
+{"scene":"scenes/ui/MainMenu.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/MissionSelect.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/WeaponShop.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/AchievementsMenu.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/Briefing.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/ResultsScreen.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/main/Boot.tscn","exit":0,"script_errors":0}
+{"scene":"scenes/ui/SettingsMenu.tscn","exit":0,"script_errors":0}

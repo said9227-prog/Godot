@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m08_coastal_overwatch"
+order = 8
+title_ar = "مراقبة الساحل"
+title_en = "Coastal Overwatch"
+brief_ar = "ثلاثة مواقع اتصالات معادية على الساحل. صوّب المنظار على كل موقع وثبّته حتى يكتمل المسح، ثم انسحب قبل وصول التعزيزات."
+brief_en = "Three hostile comms sites along the coast. Hold your scope on each site until the scan completes, then withdraw before reinforcements arrive."
+environment_id = "coastal"
+difficulty = 3
+night = false
+time_of_day = 0.25
+weather = "clear"
+time_limit = 0
+enemy_count = 9
+elite_chance = 0.18
+world_seed = 1808
+objective_type = 5
+objective_target = 3
+objective_text_ar = "مسح 3 مواقع اتصالات"
+objective_text_en = "Scan 3 comms sites"
+protect_health = 100.0
+reward_xp = 650
+reward_credits = 430
+star_score = PackedInt32Array(950, 1400, 2200)

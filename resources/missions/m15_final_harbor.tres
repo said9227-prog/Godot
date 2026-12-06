@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m15_final_harbor"
+order = 15
+title_ar = "المواجهة الأخيرة"
+title_en = "Final Showdown"
+brief_ar = "زعيم الشبكة المعادية يصل إلى الميناء الساحلي ليلة الغارات. اقضِ على القائد قبل أن يبحر، وأكمل الحملة."
+brief_en = "The enemy network leader reaches the coastal harbour on raid night. Take out the commander before he sails, and finish the campaign."
+environment_id = "coastal"
+difficulty = 5
+night = true
+time_of_day = 0.94
+weather = "clear"
+time_limit = 240
+enemy_count = 14
+elite_chance = 0.4
+world_seed = 2515
+objective_type = 1
+objective_target = 1
+objective_text_ar = "تصفية القائد قبل انتهاء الوقت"
+objective_text_en = "Neutralise the HVT before time expires"
+protect_health = 100.0
+reward_xp = 1400
+reward_credits = 1000
+star_score = PackedInt32Array(1500, 2100, 3200)

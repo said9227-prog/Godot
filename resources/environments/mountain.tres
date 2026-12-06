@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnvironmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnvironmentData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mountain"
+name_ar = "الجبال"
+name_en = "Mountains"
+biome = 4
+sky_top = Color(0.30, 0.45, 0.66, 1)
+sky_horizon = Color(0.74, 0.76, 0.80, 1)
+sun_color = Color(1, 0.97, 0.92, 1)
+sun_energy = 1.35
+ambient_energy = 0.55
+fog_color = Color(0.72, 0.74, 0.78, 1)
+fog_density = 0.013
+dust_amount = 0
+ground_texture = "res://assets/textures/tex_rock.png"
+ground_tint = Color(1, 1, 1, 1)
+accent_color = Color(0.55, 0.75, 0.90, 1)
+area_size = 280
+building_count = 6
+tree_count = 40
+rock_count = 26
+prop_density = 0.9
+cover_rings = 3
+has_water = false
+mesa_count = 9
+ambience_sound = "amb_wind"
+music = "music_combat"

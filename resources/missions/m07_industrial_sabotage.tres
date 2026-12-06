@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m07_industrial_sabotage"
+order = 7
+title_ar = "تخريب المصنع"
+title_en = "Industrial Sabotage"
+brief_ar = "مصنع مهجور تحوّل إلى مستودع أسلحة. الحاويات المعدنية تحجب الخطوط، فغيّر موقعك بين كل هدفين."
+brief_en = "An abandoned factory turned weapons depot. Steel containers block your lines, so reposition between every pair of targets."
+environment_id = "industrial"
+difficulty = 3
+night = false
+time_of_day = 0.62
+weather = "clear"
+time_limit = 0
+enemy_count = 10
+elite_chance = 0.2
+world_seed = 1707
+objective_type = 0
+objective_target = 10
+objective_text_ar = "القضاء على 10 أعداء"
+objective_text_en = "Eliminate 10 hostiles"
+protect_health = 100.0
+reward_xp = 600
+reward_credits = 400
+star_score = PackedInt32Array(900, 1350, 2100)

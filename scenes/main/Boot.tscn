@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron.ttf" id="2_x"]
+[ext_resource type="Script" path="res://scripts/ui/Boot.gd" id="3_x"]
+
+[node name="Boot" type="Control"]
+script = ExtResource("3_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_x")
+
+[node name="BG" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.035, 0.05, 0.042, 1)
+
+[node name="Center" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320
+offset_top = -160
+offset_right = 320
+offset_bottom = 160
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Logo" type="Label" parent="Center/VBox"]
+text = "قناص برو"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_x")
+
+[node name="Status" type="Label" parent="Center/VBox"]
+text = "Loading..."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.68, 0.76, 0.72, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/VBox"]
+custom_minimum_size = Vector2(420, 14)
+max_value = 100.0
+value = 0.0
+show_percentage = false

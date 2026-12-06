@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnvironmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnvironmentData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "village"
+name_ar = "القرية"
+name_en = "Village"
+biome = 1
+sky_top = Color(0.38, 0.53, 0.70, 1)
+sky_horizon = Color(0.82, 0.80, 0.72, 1)
+sun_color = Color(1, 0.94, 0.82, 1)
+sun_energy = 1.25
+ambient_energy = 0.58
+fog_color = Color(0.80, 0.78, 0.70, 1)
+fog_density = 0.007
+dust_amount = 0
+ground_texture = "res://assets/textures/tex_sand_dark.png"
+ground_tint = Color(1, 1, 1, 1)
+accent_color = Color(0.85, 0.72, 0.30, 1)
+area_size = 240
+building_count = 14
+tree_count = 18
+rock_count = 5
+prop_density = 1
+cover_rings = 3
+has_water = false
+mesa_count = 0
+ambience_sound = "amb_wind"
+music = "music_combat"

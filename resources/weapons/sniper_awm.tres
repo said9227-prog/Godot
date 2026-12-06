@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "sniper_awm"
+name_ar = "إيه دبليو إم — قناصة ثقيلة"
+name_en = "AWM Heavy Sniper"
+category = 0
+damage = 140
+headshot_multiplier = 2.4
+penetration = 1.6
+max_range = 1100
+bullet_speed = 900
+fire_rate = 0.75
+automatic = false
+magazine_size = 5
+reserve_ammo = 25
+reload_time = 3.3
+bolt_action = true
+hip_spread = 4
+aim_spread = 0.08
+recoil_vertical = 4.2
+recoil_horizontal = 1.1
+sway = 1.4
+scoped = true
+zoom_fov = 7.5
+zoom_levels = PackedFloat32Array(7.5, 3.8)
+scope_time = 0.26
+model_path = "res://assets/models/weapons/rifle_sniper_awm.glb"
+fire_sound = "heavy_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 1.35
+price = 2200
+unlock_level = 6

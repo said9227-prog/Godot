@@ -1,0 +1,70 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+MissionDB: 6 weapons, 15 missions, 8 environments
+================================================================
+QANAS PRO 
+ automated validation
+Godot: 4.5.1-stable (official)
+================================================================
+-- GDScript parse
+  [PASS] found 35 script files
+  [PASS] all 35 scripts compile ()
+-- Resource databases
+  [PASS] 15 missions loaded (15)
+  [PASS] 6 weapons loaded (6)
+  [PASS] 8 environments loaded (8)
+  [PASS] every mission has an environment + Arabic content
+  [PASS] mission order 1..15 is continuous ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+  [PASS] all 4 weapon categories present (4)
+-- 3D / texture assets
+  [PASS] 37 GLB models present
+  [PASS] 16 textures present
+  [PASS] all weapon models resolve ()
+  [PASS] all environment ground textures resolve ()
+  [PASS] all GLB models instantiate with real meshes ()
+-- Audio
+  [PASS] all 38+ sound files resolve ()
+  [PASS] gunshot stream has real audio data
+-- Scenes
+  [PASS] all 21 scenes load and instantiate ()
+  [PASS] main scene configured and present: res://scenes/main/Boot.tscn
+  [PASS] HUD exposes all control nodes ()
+-- Player + weapon system
+-- Save system
+  [PASS] save file written to user://
+  [PASS] progress restored after reload
+  [PASS] weapon unlocks restored
+  [PASS] mission record restored
+  [PASS] stars restored
+  [PASS] settings persisted and reloaded
+-- Achievements
+  [PASS] 10 achievements defined
+  [PASS] achievement definitions are valid ()
+  [PASS] achievement unlocked from saved stats
+-- Level generation (integration)
+  [PASS] camera rig present
+  [PASS] weapon holder under camera
+  [PASS] player starts at full health
+  [PASS] player starts standing
+  [PASS] weapon equipped: sniper_m24
+  [PASS] magazine loaded (5)
+  [PASS] 3D viewmodel instanced from GLB
+  [PASS] environment built
+  [PASS] props scattered into the world (66)
+  [PASS] player spawned into the level
+  [PASS] navigation mesh assigned
+  [PASS] enemies spawned (6)
+  [PASS] mission running
+  [PASS] world environment configured
+================================================================
+ALL TESTS PASSED 
+ RESULT: 41 checks, 0 failures
+================================================================
+  [PASS] semi-auto shot fired
+  [PASS] ammo decremented after firing
+ERROR: 1 RID allocations of type 'P12GodotShape3D' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:795)
+ERROR: Pages in use exist at exit in PagedAllocator: N7Variant5Pools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:169)

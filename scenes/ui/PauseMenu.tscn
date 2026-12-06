@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="2_x"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+script = ExtResource("2_x")
+layer = 20
+process_mode = 3
+
+[node name="Root" type="Control" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_x")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0, 0, 0, 0.66)
+
+[node name="Panel" type="Control" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260
+offset_top = -200
+offset_right = 260
+offset_bottom = 200
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Panel/VBox"]
+text = "PAUSED"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/Panel/VBox"]
+text = "RESUME"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector2(300, 56)
+focus_mode = 0
+
+[node name="SettingsButton" type="Button" parent="Root/Panel/VBox"]
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector2(300, 56)
+focus_mode = 0
+
+[node name="AbortButton" type="Button" parent="Root/Panel/VBox"]
+text = "ABORT"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector2(300, 56)
+focus_mode = 0

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pistol_m9"
+name_ar = "مسدس إم 9"
+name_en = "M9 Sidearm"
+category = 3
+damage = 26
+headshot_multiplier = 2
+penetration = 0.4
+max_range = 120
+bullet_speed = 400
+fire_rate = 4.5
+automatic = false
+magazine_size = 15
+reserve_ammo = 90
+reload_time = 1.5
+bolt_action = false
+hip_spread = 2
+aim_spread = 1.2
+recoil_vertical = 2
+recoil_horizontal = 0.9
+sway = 1
+scoped = false
+zoom_fov = 62
+zoom_levels = PackedFloat32Array(62)
+scope_time = 0.1
+model_path = "res://assets/models/weapons/pistol_m9.glb"
+fire_sound = "pistol_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 0.6
+price = 0
+unlock_level = 1

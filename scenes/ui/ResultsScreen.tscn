@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="Script" path="res://scripts/ui/ResultsScreen.gd" id="2_x"]
+
+[node name="ResultsScreen" type="Control"]
+script = ExtResource("2_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_x")
+process_mode = 3
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_top = -260
+offset_right = 400
+offset_bottom = 260
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "MISSION COMPLETE"
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.16, 0.78, 0.52, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="Label" parent="Panel/VBox"]
+text = ""
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="Label" parent="Panel/VBox"]
+text = ""
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.88, 0.93, 0.90, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rewards" type="Label" parent="Panel/VBox"]
+text = ""
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="Panel/VBox/Buttons"]
+text = "RETRY"
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(180, 56)
+focus_mode = 0
+
+[node name="NextButton" type="Button" parent="Panel/VBox/Buttons"]
+text = "NEXT"
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(180, 56)
+focus_mode = 0
+
+[node name="MenuButton" type="Button" parent="Panel/VBox/Buttons"]
+text = "MENU"
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(180, 56)
+focus_mode = 0

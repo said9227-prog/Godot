@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/MissionData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "m04_desert_convoy"
+order = 4
+title_ar = "قافلة الصحراء"
+title_en = "Desert Convoy"
+brief_ar = "عاصفة غبار تقترب وقافلة معادية تعبر الكثبان. لديك خمس دقائق فقط لتدمير الحراسة قبل أن تبتلع العاصفة كل شيء."
+brief_en = "A dust storm is closing in and a hostile convoy crosses the dunes. You have five minutes to break the escort before the storm swallows everything."
+environment_id = "desert"
+difficulty = 2
+night = false
+time_of_day = 0.72
+weather = "dust"
+time_limit = 300
+enemy_count = 10
+elite_chance = 0.14
+world_seed = 1404
+objective_type = 0
+objective_target = 10
+objective_text_ar = "القضاء على 10 أعداء قبل نفاد الوقت"
+objective_text_en = "Eliminate 10 hostiles before time runs out"
+protect_health = 100.0
+reward_xp = 430
+reward_credits = 300
+star_score = PackedInt32Array(700, 1150, 1800)

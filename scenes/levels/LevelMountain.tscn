@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/LevelBase.tscn" id="1_x"]
+
+[node name="LevelMountain" instance=ExtResource("1_x")]
+environment_override = "mountain"

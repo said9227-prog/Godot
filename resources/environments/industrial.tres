@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnvironmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnvironmentData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "industrial"
+name_ar = "المنطقة الصناعية"
+name_en = "Industrial Zone"
+biome = 6
+sky_top = Color(0.30, 0.42, 0.55, 1)
+sky_horizon = Color(0.66, 0.68, 0.66, 1)
+sun_color = Color(1, 0.94, 0.84, 1)
+sun_energy = 1.15
+ambient_energy = 0.5
+fog_color = Color(0.62, 0.64, 0.62, 1)
+fog_density = 0.014
+dust_amount = 0.5
+ground_texture = "res://assets/textures/tex_metal_rust.png"
+ground_tint = Color(0.85, 0.85, 0.85, 1)
+accent_color = Color(0.80, 0.55, 0.20, 1)
+area_size = 250
+building_count = 11
+tree_count = 0
+rock_count = 6
+prop_density = 1.4
+cover_rings = 4
+has_water = false
+mesa_count = 0
+ambience_sound = "amb_city"
+music = "music_combat"

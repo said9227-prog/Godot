@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="1_x"]
+[ext_resource type="Script" path="res://scripts/ui/AchievementsMenu.gd" id="2_x"]
+
+[node name="AchievementsMenu" type="Control"]
+script = ExtResource("2_x")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_x")
+
+[node name="BG" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.035, 0.055, 0.045, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520
+offset_top = -270
+offset_right = 520
+offset_bottom = 280
+
+[node name="Header" type="Label" parent="Panel"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 18
+offset_top = 10
+offset_right = -18
+offset_bottom = 52
+text = "ACHIEVEMENTS"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.85, 0.71, 0.32, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Panel"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 10
+offset_top = 56
+offset_right = -10
+offset_bottom = -10
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Panel/Scroll"]
+theme_override_constants/separation = 8
+custom_minimum_size = Vector2(980, 0)
+
+[node name="BackButton" type="Button" parent="."]
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 30
+offset_top = -80
+offset_right = 250
+offset_bottom = -24
+text = "BACK"
+theme_override_font_sizes/font_size = 20
+custom_minimum_size = Vector2(0, 54)
+focus_mode = 0

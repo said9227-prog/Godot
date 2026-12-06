@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "sniper_m24"
+name_ar = "إم 24 — قناصة دقيقة"
+name_en = "M24 Bolt Sniper"
+category = 0
+damage = 95
+headshot_multiplier = 2.6
+penetration = 1.2
+max_range = 900
+bullet_speed = 850
+fire_rate = 0.9
+automatic = false
+magazine_size = 5
+reserve_ammo = 30
+reload_time = 2.8
+bolt_action = true
+hip_spread = 3.2
+aim_spread = 0.1
+recoil_vertical = 3
+recoil_horizontal = 0.8
+sway = 1
+scoped = true
+zoom_fov = 9
+zoom_levels = PackedFloat32Array(9, 4.5)
+scope_time = 0.2
+model_path = "res://assets/models/weapons/rifle_sniper_m24.glb"
+fire_sound = "sniper_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 1
+price = 0
+unlock_level = 1

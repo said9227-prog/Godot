@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "tactical_dmr"
+name_ar = "دي إم آر — قناصة تكتيكية"
+name_en = "DMR Tactical Rifle"
+category = 1
+damage = 62
+headshot_multiplier = 2.2
+penetration = 1
+max_range = 700
+bullet_speed = 780
+fire_rate = 2.4
+automatic = false
+magazine_size = 10
+reserve_ammo = 80
+reload_time = 2.3
+bolt_action = false
+hip_spread = 2.2
+aim_spread = 0.18
+recoil_vertical = 1.8
+recoil_horizontal = 0.6
+sway = 0.8
+scoped = true
+zoom_fov = 16
+zoom_levels = PackedFloat32Array(16, 9)
+scope_time = 0.18
+model_path = "res://assets/models/weapons/rifle_tactical_dmr.glb"
+fire_sound = "sniper_fire"
+reload_sound = "weapon_reload"
+muzzle_scale = 0.8
+price = 1400
+unlock_level = 4

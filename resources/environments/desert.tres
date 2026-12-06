@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnvironmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnvironmentData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "desert"
+name_ar = "الصحراء"
+name_en = "Desert"
+biome = 3
+sky_top = Color(0.44, 0.60, 0.80, 1)
+sky_horizon = Color(0.92, 0.85, 0.68, 1)
+sun_color = Color(1, 0.92, 0.74, 1)
+sun_energy = 1.55
+ambient_energy = 0.66
+fog_color = Color(0.88, 0.80, 0.64, 1)
+fog_density = 0.009
+dust_amount = 1
+ground_texture = "res://assets/textures/tex_sand.png"
+ground_tint = Color(1, 1, 1, 1)
+accent_color = Color(0.92, 0.68, 0.24, 1)
+area_size = 300
+building_count = 7
+tree_count = 12
+rock_count = 14
+prop_density = 1
+cover_rings = 3
+has_water = false
+mesa_count = 6
+ambience_sound = "amb_desert"
+music = "music_combat"
