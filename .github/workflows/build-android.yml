@@ -1,104 +1,159 @@
-name: Build Android APK (Godot project root)
-
-# Same pipeline as the root workflow, but written for a repository whose root IS
-# the Godot project (i.e. when you upload the contents of assets/Godot directly).
+name: Build Android APK (Godot 4.5.1)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   GODOT_VERSION: "4.5.1"
   GODOT_NAME: "Godot_v4.5.1-stable_linux.x86_64"
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
 jobs:
   build-apk:
-    name: Godot → APK
+    name: Godot 4.5.1 → Android APK
     runs-on: ubuntu-22.04
     timeout-minutes: 60
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout project
+        uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # Do not use android-actions/setup-android here. Its v3 setup currently
+      # requests the removed legacy SDK package "tools", which fails on runners.
       - name: Install Android SDK packages
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "platform-tools" "build-tools;34.0.0" "platforms;android-34" | tail -5
+          set -Eeuo pipefail
+          mkdir -p "$ANDROID_HOME"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [[ -z "$SDKMANAGER" ]]; then
+            echo "::error::Android sdkmanager was not found in $ANDROID_HOME/cmdline-tools"
+            exit 1
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          # Accept only the licenses required by the Android SDK installation.
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
 
-      - name: Download Godot engine and export templates
+      - name: Download Godot 4.5.1 and Android export templates
+        shell: bash
         run: |
-          set -e
-          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/${GODOT_NAME}.zip"
+          set -Eeuo pipefail
+          mkdir -p build-logs
+          wget --https-only -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/${GODOT_NAME}.zip"
           unzip -q "${GODOT_NAME}.zip"
           chmod +x "${GODOT_NAME}"
-          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          wget --https-only -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           mkdir -p "$HOME/.local/share/godot/export_templates"
           unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -d /tmp/godot_templates
+          test -d /tmp/godot_templates/templates
           mv /tmp/godot_templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          ./${GODOT_NAME} --headless --version
+          ./"${GODOT_NAME}" --headless --version | tee build-logs/godot-version.log
 
       - name: Import project (headless)
+        shell: bash
         run: |
-          set -o pipefail
+          set -Eeuo pipefail
           mkdir -p build-logs
-          ./${GODOT_NAME} --headless --path . --import 2>&1 | tee build-logs/import.log | tail -20
+          ./"${GODOT_NAME}" --headless --path . --editor --import 2>&1 | tee build-logs/import.log
 
-      - name: Validate project
+      - name: Validate project and automated tests
+        shell: bash
         run: |
-          set -o pipefail
-          ./${GODOT_NAME} --headless --path . res://tests/TestRunner.tscn --quit-after 900 2>&1 | tee build-logs/ci-tests.log
+          set -Eeuo pipefail
+          test -f project.godot
+          test -f export_presets.cfg
+          test -f tests/TestRunner.tscn
+          ./"${GODOT_NAME}" --headless --path . res://tests/TestRunner.tscn --quit-after 900 2>&1 | tee build-logs/ci-tests.log
           grep -q "ALL TESTS PASSED" build-logs/ci-tests.log
 
-      - name: Create debug keystore
+      - name: Create Android debug keystore
+        shell: bash
         run: |
-          keytool -keyalg RSA -genkeypair -v \
+          set -Eeuo pipefail
+          keytool -genkeypair -v -keyalg RSA -keysize 2048 \
             -keystore "$GITHUB_WORKSPACE/debug.keystore" \
             -storepass android -alias androiddebugkey -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" -validity 10000 2>&1 | tail -3
+            -dname "CN=Android Debug,O=Android,C=US" -validity 10000 \
+            2>&1 | tee build-logs/keystore.log
 
-      - name: Configure Android export settings
+      - name: Configure Godot Android export settings
+        shell: bash
         run: |
+          set -Eeuo pipefail
           mkdir -p "$HOME/.config/godot"
-          JAVA_PATH="$(dirname "$(dirname "$(readlink -f "$(which java)")")")"
+          JAVA_PATH="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
           cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
-          export/android/android_sdk_path = "${ANDROID_HOME}"
-          export/android/java_sdk_path = "${JAVA_PATH}"
-          export/android/debug_keystore = "${GITHUB_WORKSPACE}/debug.keystore"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_PATH"
+          export/android/debug_keystore = "$GITHUB_WORKSPACE/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           export/android/force_system_user = false
           EOF
+          echo "JAVA_PATH=$JAVA_PATH" | tee build-logs/android-environment.log
+          echo "ANDROID_HOME=$ANDROID_HOME" | tee -a build-logs/android-environment.log
+          java -version 2>&1 | tee -a build-logs/android-environment.log
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" version | tee -a build-logs/android-environment.log
 
-      - name: Export APK
+      - name: Export signed ARM64 APK
+        shell: bash
         run: |
-          set -o pipefail
-          mkdir -p build
-          ./${GODOT_NAME} --headless --path . --export-release "Android" build/QANAS-PRO.apk 2>&1 | tee build-logs/export.log
-          ls -la build/
+          set -Eeuo pipefail
+          mkdir -p build build-logs
+          ./"${GODOT_NAME}" --headless --path . --export-release "Android" build/QANAS-PRO.apk 2>&1 | tee build-logs/export.log
+          test -s build/QANAS-PRO.apk
+          ls -lh build/QANAS-PRO.apk | tee build-logs/apk-size.log
 
-      - name: Verify APK
+      - name: Verify APK package and architecture
+        shell: bash
         run: |
-          set -e
-          test -f build/QANAS-PRO.apk
-          unzip -l build/QANAS-PRO.apk | grep -q "lib/arm64-v8a/libgodot_android.so"
-          unzip -l build/QANAS-PRO.apk | grep -q "AndroidManifest.xml"
+          set -Eeuo pipefail
+          APK="build/QANAS-PRO.apk"
+          test -s "$APK"
+          unzip -t "$APK" > build-logs/apk-zip-check.log
+          unzip -l "$APK" > build-logs/apk-contents.log
+          grep -q "AndroidManifest.xml" build-logs/apk-contents.log
+          grep -q "lib/arm64-v8a/libgodot_android.so" build-logs/apk-contents.log
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee build-logs/apk-badging.log
+          echo "APK_VERIFICATION=PASS" | tee build-logs/verification.log
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: QANAS-PRO-APK
           path: build/QANAS-PRO.apk
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QANAS-PRO-build-logs
+          path: build-logs/
+          if-no-files-found: warn
+          retention-days: 14
