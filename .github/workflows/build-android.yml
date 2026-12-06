@@ -22,10 +22,10 @@ jobs:
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -133,7 +133,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p build build-logs
-          ./"${GODOT_NAME}" --headless --path . --export-release "Android" build/QANAS-PRO.apk 2>&1 | tee build-logs/export.log
+          ./"${GODOT_NAME}" --headless --path . --export-debug "Android" build/QANAS-PRO.apk 2>&1 | tee build-logs/export.log
           test -s build/QANAS-PRO.apk
           ls -lh build/QANAS-PRO.apk | tee build-logs/apk-size.log
 
@@ -148,11 +148,12 @@ jobs:
           grep -q "AndroidManifest.xml" build-logs/apk-contents.log
           grep -q "lib/arm64-v8a/libgodot_android.so" build-logs/apk-contents.log
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | tee build-logs/apk-badging.log
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK" | tee build-logs/apk-signature.log
           grep -q "package: name='com.qanaspro.sniper'" build-logs/apk-badging.log
           echo "APK_VERIFICATION=PASS" | tee build-logs/verification.log
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: QANAS-PRO-APK
           path: build/QANAS-PRO.apk
